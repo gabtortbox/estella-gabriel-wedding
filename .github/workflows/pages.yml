@@ -16,7 +16,13 @@ jobs:
       - name: Test RSVP and website
         run: node --test tests/*.test.cjs
       - name: Build public files only
-        run: node scripts/build-site.cjs
+        run: |
+          unzip -q -o red-letter-release.zip
+          if [ -f assets/photos/sentosa-qr.png ]; then
+            mkdir -p red-letter-site/assets/photos
+            cp assets/photos/sentosa-qr.png red-letter-site/assets/photos/sentosa-qr.png
+          fi
+          node scripts/publish-red-letter.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
